@@ -278,7 +278,7 @@ fn has_line(lines: &[&str], text: &str) -> bool {
 
 /// Actions are pinned to commits, so a moved tag cannot change what runs, and
 /// Dependabot keeps the pins current. Checkouts do not leave the token in
-/// .git/config: the image job runs on a persistent self-hosted runner.
+/// .git/config, where a later step could read it.
 #[test]
 fn ci_actions_are_pinned_and_checkouts_keep_no_token() {
     let dependabot = read_repo_file(".github/dependabot.yml");

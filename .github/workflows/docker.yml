@@ -18,7 +18,7 @@ permissions: {}
 # Actions are pinned to the commit of a release (the comment names it), so a
 # moved tag cannot change what runs; Dependabot (.github/dependabot.yml)
 # proposes updates. Checkouts do not keep the token in .git/config: no job
-# pushes to git, and the image job runs on a persistent self-hosted runner.
+# pushes to git.
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -26,10 +26,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # fmt, clippy, test and coverage run on GitHub-hosted runners so pull
-  # requests (including ones from forks of this public repository) never
-  # execute on the self-hosted runner. They are separate jobs so that one
-  # failing check does not hide the result of the others.
+  # Every job runs on GitHub-hosted runners, which cost nothing for a public
+  # repository, so nothing here runs on a machine of our own. fmt, clippy,
+  # test and coverage are separate jobs so that one failing check does not
+  # hide the result of the others.
   fmt:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -230,7 +230,7 @@ jobs:
     needs: [fmt, clippy, test]
     # Only pushes publish an image; pull requests stop after the tests.
     if: github.event_name == 'push'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     # A hung build or push would otherwise hold the runner for 6 hours.
     timeout-minutes: 60
     permissions:
@@ -284,7 +284,7 @@ jobs:
   deploy:
     needs: build-and-push
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
 

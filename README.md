@@ -319,8 +319,8 @@ rustdoc; tests), with Redis and LavinMQ as service containers. A coverage job
 runs the tests under `cargo llvm-cov`, adds the per-file line coverage of
 `src/` to the run's summary, lists the lines no test runs in its log,
 uploads `lcov.info` as an artifact and fails when the line coverage of `src/`
-drops below 97%. The image is only built and published
-(self-hosted runner) for pushes to `main` and tags, after the format, clippy
+drops below 97%. The image is only built and published, also on a
+GitHub-hosted runner, for pushes to `main` and tags, after the format, clippy
 and test jobs passed. Once a push to `main` has published its image, the
 deploy job POSTs the Portainer service webhook in the `DEPLOY_WEBHOOK_URL`
 secret, which redeploys the swarm service onto `:latest`; tags do not deploy.
